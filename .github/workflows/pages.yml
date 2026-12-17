@@ -1,0 +1,77 @@
+name: Publish Joineazy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: joineazy-pages
+  cancel-in-progress: false
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Import the existing public Joineazy source once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f package.json; then exit 0; fi
+          tmp=$(mktemp -d)
+          curl -fsSL --retry 2 https://codeload.github.com/zaryab02-eng/Projects/tar.gz/84dda49eb0289c4a32d1e0f570b5ff40f18b59e5 -o "$tmp/source.tgz"
+          tar -xzf "$tmp/source.tgz" -C "$tmp" --wildcards '*/Mini-Projects/joineazy/assignment-dashboard/*' --strip-components=4
+          test -f "$tmp/package-lock.json"
+          git rm --ignore-unmatch -- .nojekyll favicon.svg study.svg dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2 dm-sans-latin-wght-normal-Xz1IZZA0.woff2 index-7-rcUiT-.js index-Jk0v051p.css index-jYtn9Lo-.js index-DpSgAN7N.css
+          cp -a "$tmp"/{.gitignore,.oxlintrc.json,README.md,index.html,package.json,package-lock.json,vite.config.js,docs,public,src,tests} .
+          printf '\nPROGRESS.md\nPROJECT_PROGRESS.md\n' >> .gitignore
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('src').rglob('*.jsx'):
+              before = p.read_text()
+              after = before.replace('src="/favicon.svg"', 'src={import.meta.env.BASE_URL + "favicon.svg"}').replace('src="/study.svg"', 'src={import.meta.env.BASE_URL + "study.svg"}')
+              if after != before:
+                  p.write_text(after)
+          p = Path('README.md')
+          lines = [line for line in p.read_text().splitlines() if 'PROGRESS.md' not in line]
+          lines.extend(['', '## Live demo and automatic deployment', '', '[Open the demo](https://zaryab02-eng.github.io/joineazy-assignment-dashboard/). Push source changes to this repository’s main branch. GitHub Actions tests, builds, and publishes the site.', '', '[Original source commit and development history](https://github.com/zaryab02-eng/Projects/commit/84dda49eb0289c4a32d1e0f570b5ff40f18b59e5).', '', 'AI coding assistance was used during development. The sign-in uses public demo accounts and is not production authentication.'])
+          p.write_text('\n'.join(lines) + '\n')
+          PY
+          git add -- .gitignore .oxlintrc.json README.md index.html package.json package-lock.json vite.config.js docs public src tests
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import Joineazy app from Projects at 84dda49'
+          git push origin HEAD:main
+  build:
+    needs: import-source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build -- --base=/joineazy-assignment-dashboard/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
