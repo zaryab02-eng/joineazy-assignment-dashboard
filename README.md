@@ -1,6 +1,8 @@
 # Joineazy · Assignment & Review Dashboard
 
-A frontend internship demo for managing coursework and tracking submissions. Professors publish assignments with a Google Drive destination. Students upload their work outside the app and confirm submission here. Use **Log out** in the header to return to sign-in.
+A frontend internship demo for managing coursework and tracking submissions. Professors publish assignments with a Google Drive or Docs link. Students upload their work outside the app and confirm submission here. Use **Log out** in the header to return to sign-in.
+
+**[Open the live demo on Vercel](https://joineazy-assignment-dashboard-weld.vercel.app/)** · [GitHub Pages mirror](https://zaryab02-eng.github.io/joineazy-assignment-dashboard/)
 
 ## Demo sign-in
 
@@ -46,14 +48,15 @@ For Vercel or Netlify, select the directory containing package.json as the proje
 1. Start as **Prof. Sharma**. Expand **Students** under Responsive portfolio. Three of five students have submitted on a fresh start.
 2. Create an assignment with a title, description, due date and HTTPS Google Drive or Docs link. Select Aman and Priya. Edit the description and save.
 3. Log out and sign in as **Prof. Iyer**, then **Rahul**. Neither should see the new assignment.
-4. Log out and sign in as **Aman**. Open Drive, upload your work externally, then choose **Yes, I have submitted**. Cancel once to check the status stays unchanged. Confirm on the second attempt. A link to your own work is optional.
+4. Log out and sign in as **Aman**. Upload a sample file outside the app, then choose **Yes, I have submitted**. Cancel once to check the status stays unchanged. Open the prompt again, optionally paste a Google Drive or Docs link the professor can view, and select **Confirm submission**.
 5. Refresh and return to Prof. Sharma. The new assignment shows **1 of 2 submitted**. Expand its roster to check both names. Delete the demo assignment when finished.
 
-Seed links open the signed-in visitor’s My Drive. For an upload demonstration, create an assignment with a shared folder you control and check its permissions first. The app validates link format only. It cannot verify an upload or grant access.
+Seed links open the signed-in visitor’s My Drive. A professor’s folder link does not grant upload access by itself. If you can’t upload there, upload to your own Drive, give the professor Viewer access to the file, and paste its link in **Link to your work**. The app checks the link format, not whether a file was uploaded or the professor can access it.
 
 ## Folder structure
 
 ```text
+docs/login.png                 Demo sign-in preview
 docs/dashboard.png             Professor dashboard preview
 public/                        Dashboard icon and study illustration
 src/
@@ -93,8 +96,8 @@ For a fresh demo, use a new private window. To intentionally reset an existing d
 
 ## Live demo and automatic deployment
 
-[Open the demo](https://zaryab02-eng.github.io/joineazy-assignment-dashboard/). Push source changes to this repository’s main branch. GitHub Actions tests, builds, and publishes the site.
+The internship demo is hosted on [Vercel](https://joineazy-assignment-dashboard-weld.vercel.app/). GitHub Actions tests and builds the app from `main` and publishes the [GitHub Pages mirror](https://zaryab02-eng.github.io/joineazy-assignment-dashboard/). The two URLs store demo assignments separately because browser storage is tied to the site address.
 
 [Original source commit and development history](https://github.com/zaryab02-eng/Projects/commit/84dda49eb0289c4a32d1e0f570b5ff40f18b59e5).
 
-AI coding assistance was used during development. The sign-in uses public demo accounts and is not production authentication.
+AI tools were used to generate and iterate on the code for this assignment.
