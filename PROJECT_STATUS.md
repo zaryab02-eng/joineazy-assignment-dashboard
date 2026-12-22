@@ -1,10 +1,20 @@
 # Joineazy Round 2 handover
 
+## Compact layout update
+
+The header now includes course navigation. Forms, course cards, group panels and assignment rows use tighter spacing. Chromium checked 11 views including registration, course creation, assignment dialogs, both roles and long unbroken names at 320, 375, 640, 768, 1024 and 1366 pixels. No page-level horizontal overflow was detected. Screenshots in docs use the local root build and fictional fixtures. All 15 tests, lint and both production builds passed.
+
+## Group management update
+
+The creator serves as group admin. utils/groups.js checks course enrollment, leader authority and consent. Students request or withdraw, leaders approve or decline, and invitees accept or decline. Joining or creating clears other pending entries for that student in the course. Removing a member clears their role and access to group history without deleting the group confirmation. Custom roles are labels only. Existing groups default to empty pending lists and role maps.
+
+Latest verification passed 15 Node tests, lint and the production build. Chromium exercised creation, invitation, request approval, role editing, invitation acceptance and removal with refresh. Checked the team panel at 375, 768 and 1366 pixels.
+
 ## Course management update
 
 Fresh profiles and new accounts start without courses. Existing saved courses remain intact. Courses.jsx and admin/CourseDialog.jsx handle creating, editing, enrolling and confirming deletion. actions.changeCourse scopes names and writes to the owning professor. Empty enrollment is allowed before publishing. Enrollment edits preserve individual rosters and group membership, rejecting changes that would orphan either. Group assignments follow enrollment. Deletion cascades to that course's groups, assignments and acknowledgements. Empty lists persist across refresh.
 
-Latest checks passed npm test (13/13), lint and the root production build. Chromium exercised course creation, renaming, enrollment, assignment creation and editing, student confirmation, professor progress, both deletion flows and refresh. The earlier browser checks below describe the previous populated demo.
+Previous checks passed npm test (13/13), lint and the root production build. Chromium exercised course creation, renaming, enrollment, assignment creation and editing, student confirmation, professor progress, both deletion flows and refresh. The earlier browser checks below describe the previous populated demo.
 
 ## Scope and state
 
@@ -16,7 +26,7 @@ Round 1 used a flat assignment list per account, a sessionStorage ID, Google Dri
 ```text
 README.md, PROJECT_STATUS.md
 .github/workflows/pages.yml
-docs/  empty.png, login.png, courses.png, dashboard.png, groups.png, member.png
+docs/  team.png, empty.png, login.png, courses.png, dashboard.png, groups.png, member.png
 frontend/
   package.json, package-lock.json, vite.config.js, .oxlintrc.json, index.html
   public/  favicon.svg, study.svg
@@ -30,7 +40,7 @@ frontend/
       student/ StudentAssignmentCard, Groups
     context/  AppContext.jsx, useApp.js, useNow.js
     data/     seedData.js
-    utils/    actions.js, auth.js, dates.js, selectors.js, storage.js, validation.js
+    utils/    actions.js, auth.js, dates.js, groups.js, selectors.js, storage.js, validation.js
   tests/dashboard.test.js
 ```
 
@@ -51,7 +61,7 @@ localStorage key `joineazy.round2` stores a JSON object with four arrays.
 | --- | --- |
 | users | id, name, email, role, password for registrations. Demo records use Class123. |
 | courses | id, name, adminId referencing the professor, studentIds for enrollment |
-| groups | id, courseId, name, leader student ID, members including leader |
+| groups | id, courseId, name, leader student ID, members including leader, optional requests and invites (student IDs), roles (student ID to title) |
 | assignments | id, courseId, adminId, title, description, dueDate (local YYYY-MM-DDTHH:mm), driveLink, kind, studentIds, submissions |
 
 localStorage key `joineazy.session` holds a deterministic unsigned JWT-style header and payload with sub and role. Restore compares the token with those derived from the directory. A legacy sessionStorage ID under that name is promoted when no local token exists. Logout clears both session locations and navigation state. No expiry or server verification exists.
@@ -62,7 +72,7 @@ When the new database is absent, storage.initialize reads `joineazy.assignments`
 
 A professor sees owned courses. Students see enrolled courses and individual assignments targeting them, plus all group tasks there. The same course access check gates writes. Individual submissions map student IDs to ISO submittedAt values. Removal from the assignment hides the acknowledgement and excludes it from counts. Reassignment restores it. Duplicate writes are ignored. Deleting an assignment deletes its history.
 
-Group submissions use group IDs in the assignment's submissions object. The type cannot change on edit. The current course groups determine eligibility independently of the stored studentIds snapshot. Membership is unique per course, with no leaving, transfer or leader replacement. The creator is the permanent leader, so the group record supplies the acknowledging name. Joining inherits all group history. Only that leader can create the timestamp. Creating a group increases the denominator for every group assignment in that course. A zero-group task is pending at 0%. Ungrouped students can see and join but cannot confirm.
+Group submissions use group IDs in the assignment's submissions object. The type cannot change on edit. The current course groups determine eligibility independently of the stored studentIds snapshot. Membership is unique per course, with leader-managed removal and no leadership transfer. The creator is the permanent leader, so the group record supplies the acknowledging name. Joining inherits all group history. Only that leader can create the timestamp. Creating a group increases the denominator for every group assignment in that course. A zero-group task is pending at 0%. Ungrouped students can see and join but cannot confirm.
 
 For each assignment the professor count is the number of current roster IDs with a timestamp. Progress rounds count divided by total to a whole percentage. Course cards count complete assignments. Professor completion requires a nonempty fully acknowledged roster. Student completion looks up only the current individual or group key. Filters leave totals unchanged.
 

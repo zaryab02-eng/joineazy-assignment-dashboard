@@ -9,14 +9,14 @@ export default function StudentDashboard() {
   return (
     <>
       <DashboardHeader title={course.name}>
-        <div className="mt-4 w-full sm:w-80">
+        <div className="mt-2 w-full sm:w-64">
           <ProgressBar
             count={assignments.filter((a) => a.complete).length}
             total={assignments.length}
           />
         </div>
       </DashboardHeader>
-      <div className="mb-5 text-sm wrap-anywhere">
+      <div className="mb-4 text-sm wrap-anywhere">
         <Groups />
       </div>
       <AssignmentList Card={StudentAssignmentCard} />

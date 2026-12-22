@@ -2,11 +2,11 @@ import { useApp } from "../../context/useApp";
 export default function DashboardHeader({ title, children }) {
   const { user } = useApp();
   return (
-    <section className="mb-6 flex items-center justify-between gap-5 rounded-3xl bg-[#105d56] px-5 sm:px-8 py-6 sm:py-7 text-white">
-      <div className="min-w-0 wrap-anywhere">
-        <p className="text-teal-100 text-sm font-medium mb-1">
-          Welcome, {user.role === "admin" ? "Professor" : "Student"} ·{" "}
-          {user.name}
+    <section className="mb-4 flex items-center justify-between gap-4 rounded-2xl bg-[#105d56] px-4 sm:px-6 py-4 text-white">
+      <div className="flex-1 min-w-0 wrap-anywhere">
+        <p className="text-teal-100 text-[13px] font-medium mb-1">
+          {user.role === "admin" ? "Professor" : "Student"} ·{" "}
+          {user.name.replace(/^Prof\. /, "")}
         </p>
         <h1>{title}</h1>
         {children}
@@ -14,7 +14,7 @@ export default function DashboardHeader({ title, children }) {
       <img
         src={import.meta.env.BASE_URL + "study.svg"}
         alt=""
-        className="hidden md:block w-56 lg:w-64"
+        className="hidden sm:block w-40 lg:w-48 shrink-0"
       />
     </section>
   );

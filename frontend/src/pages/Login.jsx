@@ -21,9 +21,9 @@ export default function Login() {
   }
   return (
     <main className="min-h-svh grid place-items-center p-3 sm:p-8">
-      <div className="grid w-full max-w-4xl md:grid-cols-[0.9fr_1.1fr] rounded-3xl overflow-hidden bg-white shadow-xl shadow-teal-950/10 border border-slate-200">
-        <div className="flex md:flex-col items-center justify-between md:items-start bg-[#105d56] text-white px-5 py-3 md:p-10">
-          <div className="flex items-center gap-2 font-bold tracking-tight text-xl">
+      <div className="grid w-full max-w-[48rem] md:grid-cols-[0.9fr_1.1fr] rounded-3xl overflow-hidden bg-white shadow-xl shadow-teal-950/10 border border-slate-200">
+        <div className="flex md:flex-col items-center justify-between md:items-start bg-[#105d56] text-white px-5 py-3 md:p-7">
+          <div className="flex items-center gap-1.5 font-bold tracking-tight text-xl">
             <img
               src={import.meta.env.BASE_URL + "favicon.svg"}
               width="36"
@@ -33,11 +33,11 @@ export default function Login() {
           </div>
           <img
             src={import.meta.env.BASE_URL + "study.svg"}
-            className="w-24 md:w-full md:my-10"
+            className="w-20 md:w-full md:my-6"
             alt=""
           />
           <div className="hidden md:block">
-            <p className="text-2xl font-bold tracking-tight">
+            <p className="text-xl font-bold tracking-tight">
               Assignment dashboard
             </p>
             <p className="text-teal-100 mt-2 leading-6">
@@ -46,22 +46,22 @@ export default function Login() {
           </div>
         </div>
         <form
-          className="min-w-0 p-5 sm:p-10 md:p-12 self-center"
+          className="min-w-0 p-5 sm:p-8 self-center"
           key={String(signup)}
           onSubmit={submit}
         >
           <h1>{signup ? "Register" : "Welcome back"}</h1>
-          <p className="text-slate-600 text-sm mt-2 mb-6">
+          <p className="text-slate-600 text-sm mt-1 mb-4">
             Use fictional details only. Data stays in this browser.
           </p>
           {warning && <p role="alert">{warning}</p>}
           {signup && (
             <>
-              <label className="grid mb-4 text-sm gap-2">
+              <label className="grid mb-3 text-sm gap-1.5">
                 Full name
                 <input name="name" required />
               </label>
-              <label className="grid mb-4 text-sm gap-2">
+              <label className="grid mb-3 text-sm gap-1.5">
                 Role
                 <select name="role">
                   <option value="student">Student</option>
@@ -70,7 +70,7 @@ export default function Login() {
               </label>
             </>
           )}
-          <label className="grid text-sm gap-2">
+          <label className="grid text-sm gap-1.5">
             Email address
             <input
               type="email"
@@ -81,7 +81,7 @@ export default function Login() {
               placeholder="name@example.test"
             />
           </label>
-          <label htmlFor="password" className="block mt-5 text-sm">
+          <label htmlFor="password" className="block mt-3 text-sm">
             Password
           </label>
           <div className="relative mt-2">
@@ -98,7 +98,7 @@ export default function Login() {
               onChange={() => setError("")}
             />
             <button
-              className="icon absolute right-1 top-1/2 -translate-y-1/2"
+              className="icon absolute right-0.5 top-1/2 -translate-y-1/2"
               type="button"
               onClick={() => setVisible(!visible)}
               aria-label={visible ? "Hide password" : "Show password"}
@@ -111,13 +111,13 @@ export default function Login() {
               {error}
             </p>
           )}
-          <button className="btn primary w-full mt-6 min-h-11">
+          <button className="btn primary w-full mt-4 min-h-10">
             <LogIn size={17} />
             {signup ? "Create account" : "Sign in"}
           </button>
           <button
             type="button"
-            className="link my-4"
+            className="link my-3"
             onClick={() => {
               toggle(!signup);
               setEmail("");
@@ -128,8 +128,8 @@ export default function Login() {
             {signup ? "Back to sign in" : "Register a new account"}
           </button>
           {!signup && (
-            <div className="rounded-xl bg-mist p-4 text-sm">
-              <label className="grid gap-2">
+            <div className="rounded-xl bg-mist p-3 text-sm">
+              <label className="grid gap-1.5">
                 Demo accounts
                 <select
                   value={accounts.some((a) => a.email === email) ? email : ""}

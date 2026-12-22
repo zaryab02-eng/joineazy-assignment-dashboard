@@ -13,15 +13,23 @@ function Dashboard() {
   return (
     <div className="min-h-screen">
       <header className="bg-white border-b border-slate-200">
-        <div className="mx-auto max-w-6xl px-4 sm:px-8 py-4 flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-2 font-bold text-xl tracking-tight">
+        <div className="mx-auto max-w-[68rem] px-3 sm:px-6 py-2.5 flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-2 font-bold text-lg tracking-tight">
             <img
-              width="36"
+              width="30"
               alt=""
               src={import.meta.env.BASE_URL + "favicon.svg"}
             />
-            Joineazy
+            <span className={course ? "hidden sm:inline" : ""}>Joineazy</span>
           </div>
+          {course && (
+            <button
+              className="link mr-auto min-h-9 sm:pl-4 sm:border-l border-slate-200"
+              onClick={() => select("")}
+            >
+              ← My courses
+            </button>
+          )}
           <button className="btn" onClick={logout}>
             <LogOut size={16} />
             Log out
@@ -30,7 +38,7 @@ function Dashboard() {
       </header>
       <main
         key={user.id}
-        className="mx-auto max-w-6xl px-4 sm:px-8 py-5 sm:py-7"
+        className="mx-auto max-w-[68rem] px-3 sm:px-6 pt-4 sm:pt-5 pb-10"
       >
         {error && (
           <p role="alert" className="mb-3 text-red-700">
@@ -39,9 +47,6 @@ function Dashboard() {
         )}
         {course ? (
           <>
-            <button className="link mb-4" onClick={() => select("")}>
-              ← My courses
-            </button>
             {user.role === "admin" ? <AdminDashboard /> : <StudentDashboard />}
           </>
         ) : (

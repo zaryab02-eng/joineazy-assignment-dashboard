@@ -1,3 +1,4 @@
+import { updateGroup, prunePending } from "./groups.js";
 import { accessible } from "./selectors.js";
 import { validStore } from "./validation.js";
 export function update(db, actorId, action) {
@@ -45,28 +46,7 @@ export function update(db, actorId, action) {
         [key]: { submittedAt: new Date().toISOString() },
       },
     });
-  } else if (!mine && ["start", "join"].includes(type)) {
-    const name = action.name?.trim();
-    if (
-      type === "start" &&
-      (!name || groups.some((g) => g.name.toLowerCase() === name.toLowerCase()))
-    )
-      return db;
-    if (type === "join" && !groups.some((g) => g.id === id)) return db;
-    const next = {
-      ...db,
-      groups:
-        type === "start"
-          ? [
-              ...db.groups,
-              { id, name, courseId, leader: user.id, members: [user.id] },
-            ]
-          : db.groups.map((g) =>
-              g.id === id ? { ...g, members: [...g.members, user.id] } : g,
-            ),
-    };
-    return validStore(next) ? next : db;
-  } else return db;
+  } else return updateGroup(db, course, user.id, action);
   const next = { ...db, assignments };
   return validStore(next) ? next : db;
 }
@@ -97,6 +77,9 @@ function changeCourse(db, user, course, { type, courseId, name, studentIds }) {
   const item = { id: courseId, name: title, adminId: user.id, studentIds };
   const next = {
     ...db,
+    groups: db.groups.map((g) =>
+      outside(g) ? g : prunePending(g, (s) => studentIds.includes(s)),
+    ),
     courses: creating
       ? [item, ...db.courses]
       : db.courses.map((c) => (c === course ? item : c)),

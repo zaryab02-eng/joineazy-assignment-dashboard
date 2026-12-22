@@ -160,10 +160,16 @@ test("only leader can acknowledge, members share timestamp", () => {
   assert.equal(audit(next, rahul).submission, undefined);
 });
 test("course membership gates groups, joining inherits history, creation changes denominator", () => {
-  const join = { type: "join", courseId: "web", id: "g1" };
+  const join = { type: "request", courseId: "web", id: "g1" };
   assert.equal(update(seed, "s2", join), seed);
   assert.equal(update(seed, "s4", { ...join, courseId: "code" }), seed);
-  const next = update(update(seed, "s1", acknowledge), "s4", join);
+  const pending = update(update(seed, "s1", acknowledge), "s4", join);
+  assert.ok(!audit(pending, users[5]).complete);
+  const next = update(pending, "s1", {
+    ...join,
+    type: "approve",
+    target: "s4",
+  });
   assert.ok(audit(next, users[5]).complete);
   const created = update(seed, "s4", {
     ...join,
@@ -257,4 +263,46 @@ test("course deletion is scoped and enrollment cannot orphan records", () => {
     next.assignments.map((a) => a.id),
     ["js", "sql"],
   );
+});
+test("leader approves requests, labels and removes members without changing group history", () => {
+  const act = (db, actor, type, name) =>
+    update(db, actor, { type, name, id: "g1", target: "s4", courseId: "web" });
+  const pending = act(seed, "s4", "request");
+  assert.equal(act(pending, "s2", "approve"), pending);
+  assert.equal(act(pending, "s4", "request"), pending);
+  assert.deepEqual(act(pending, "s1", "reject").groups[0].requests, []);
+  const joined = act(pending, "s1", "approve");
+  assert.equal(act(joined, "s4", "role", "Designer"), joined);
+  const labeled = act(joined, "s1", "role", "Designer");
+  assert.equal(labeled.groups[0].roles.s4, "Designer");
+  assert.equal(update(labeled, "s4", acknowledge), labeled);
+  const done = update(labeled, "s1", acknowledge);
+  assert.equal(act(done, "s2", "remove"), done);
+  const removed = act(done, "s1", "remove");
+  assert.equal(removed.groups[0].roles.s4, undefined);
+  assert.ok(!audit(removed, users[5]).complete);
+  assert.equal(audit(removed, owner).count, 1);
+});
+test("invites require consent and joining clears competing requests", () => {
+  const invite = { type: "invite", id: "g1", target: "s4", courseId: "web" };
+  assert.equal(update(seed, "s2", invite), seed);
+  assert.equal(update(seed, "s1", { ...invite, target: "s3" }), seed);
+  const invited = update(seed, "s1", invite);
+  assert.deepEqual(invited.groups[0].invites, ["s4"]);
+  for (const [actor, type] of [
+    ["s1", "revoke"],
+    ["s4", "decline"],
+  ])
+    assert.deepEqual(
+      update(invited, actor, { ...invite, type }).groups[0].invites,
+      [],
+    );
+  const pending = update(invited, "s4", {
+    type: "request",
+    id: "g2",
+    courseId: "web",
+  });
+  const joined = update(pending, "s4", { ...invite, type: "acceptInvite" });
+  assert.ok(joined.groups[0].members.includes("s4"));
+  assert.deepEqual(joined.groups[1].requests, []);
 });

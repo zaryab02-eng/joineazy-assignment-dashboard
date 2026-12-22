@@ -36,7 +36,7 @@ export default function AssignmentForm({ assignment, onClose }) {
       title={assignment ? "Edit assignment" : "New assignment"}
       onClose={onClose}
     >
-      <form onSubmit={save} className="grid gap-4 text-sm">
+      <form onSubmit={save} className="grid gap-3 text-sm">
         <label className="grid gap-1">
           Title
           <input required name="title" defaultValue={assignment?.title} />
@@ -45,7 +45,7 @@ export default function AssignmentForm({ assignment, onClose }) {
           Description
           <textarea
             required
-            rows={3}
+            rows={2}
             name="description"
             defaultValue={assignment?.description}
           />

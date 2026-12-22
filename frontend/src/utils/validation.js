@@ -73,6 +73,27 @@ export function validStore(db) {
       (g) =>
         enrolled(g.members, course(g.courseId)) &&
         g.members.includes(g.leader) &&
+        [g.invites ?? [], g.requests ?? []].every(
+          (ids) =>
+            Array.isArray(ids) &&
+            new Set(ids).size === ids.length &&
+            ids.every(
+              (id) =>
+                course(g.courseId).studentIds.includes(id) &&
+                !groups.some(
+                  (h) => h.courseId === g.courseId && h.members.includes(id),
+                ),
+            ),
+        ) &&
+        !(g.requests ?? []).some((id) => g.invites?.includes(id)) &&
+        (g.roles ?? {}).constructor === Object &&
+        Object.entries(g.roles ?? {}).every(
+          ([id, title]) =>
+            id !== g.leader &&
+            g.members.includes(id) &&
+            text(title) &&
+            title.length <= 40,
+        ) &&
         !groups.some(
           (h) =>
             h !== g &&

@@ -15,13 +15,15 @@ export default function AdminAssignmentCard({ assignment: a }) {
   const [open, setOpen] = useState(false);
   const count = a.count;
   return (
-    <article className="p-5 sm:p-6">
-      <div className="grid gap-5 items-center lg:grid-cols-[1fr_15rem_auto] lg:gap-7">
+    <article className="p-3.5 sm:p-4">
+      <div className="grid gap-3 items-center sm:grid-cols-[1fr_auto] lg:grid-cols-[minmax(0,1fr)_12rem_13.5rem] lg:gap-5">
         <AssignmentDetails assignment={a} complete={a.complete} />
-        <ProgressBar count={count} total={a.roster.length} />
-        <div className="flex items-center gap-1">
+        <div className="sm:max-lg:row-start-2">
+          <ProgressBar count={count} total={a.roster.length} />
+        </div>
+        <div className="flex items-center flex-wrap gap-1 sm:max-lg:row-span-2 sm:max-lg:col-start-2 sm:max-lg:row-start-1">
           <button
-            className="btn mr-auto lg:mr-1 text-pine aria-expanded:bg-teal-50 aria-expanded:border-teal-600"
+            className="btn mr-auto lg:flex-1 text-pine aria-expanded:bg-teal-50 aria-expanded:border-teal-600"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
           >

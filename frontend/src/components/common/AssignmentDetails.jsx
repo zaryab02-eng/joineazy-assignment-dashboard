@@ -27,10 +27,10 @@ export default function AssignmentDetails({ assignment: a, complete }) {
         : "bg-indigo-50 text-indigo-800";
   return (
     <div className="min-w-0">
-      <div className="flex gap-x-4 gap-y-2 items-center flex-wrap text-sm font-semibold mb-2">
+      <div className="flex gap-x-3 gap-y-1 items-center flex-wrap text-[13px] font-semibold mb-1.5">
         <span
           className={
-            "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs " +
+            "inline-flex items-center gap-1.5 px-2 flex-wrap py-1 rounded-lg text-xs " +
             color
           }
         >
@@ -39,12 +39,17 @@ export default function AssignmentDetails({ assignment: a, complete }) {
           <time dateTime={a.dueDate}>{displayDate(a.dueDate)}</time>
         </span>
         <span>{a.kind}</span>
-        <a href={a.driveLink} className="link" target="_blank" rel="noreferrer">
+        <a
+          href={a.driveLink}
+          className="link text-[13px]"
+          target="_blank"
+          rel="noreferrer"
+        >
           Open OneDrive <ArrowUpRight size={16} />
         </a>
       </div>
       <h2>{a.title}</h2>
-      <p className="text-sm leading-6 text-slate-600 mt-1 whitespace-pre-line">
+      <p className="text-sm leading-5 text-slate-600 mt-0.5 whitespace-pre-line">
         {a.description}
       </p>
     </div>

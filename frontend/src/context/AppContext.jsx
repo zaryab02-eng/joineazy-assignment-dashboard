@@ -20,7 +20,16 @@ const messages = {
   delete: "Assignment deleted",
   submit: "Submission acknowledged",
   start: "Group created",
-  join: "Group joined",
+  request: "Request sent",
+  withdraw: "Request withdrawn",
+  approve: "Member added",
+  reject: "Request declined",
+  invite: "Invitation sent",
+  revoke: "Invitation cancelled",
+  acceptInvite: "Group joined",
+  decline: "Invitation declined",
+  role: "Role updated",
+  remove: "Member removed",
 };
 export function AppProvider({ children }) {
   const [db, setDb] = useState(initial.data);
@@ -107,7 +116,7 @@ export function AppProvider({ children }) {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 bg-ink text-white rounded-xl shadow-lg px-5 py-3 text-sm w-max"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 bg-ink text-white rounded-xl shadow-lg px-5 py-3 text-sm w-max max-w-[92vw] text-center"
         >
           {toast.message}
         </div>

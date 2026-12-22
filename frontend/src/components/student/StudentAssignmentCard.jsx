@@ -10,9 +10,9 @@ export default function StudentAssignmentCard({ assignment: a }) {
   const [open, setOpen] = useState(false);
   const leader = students.find((s) => s.id === mine?.leader);
   return (
-    <article className="flex flex-col md:flex-row md:items-center justify-between gap-5 p-5 sm:p-6">
+    <article className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-5 p-3.5 sm:p-4">
       <AssignmentDetails assignment={a} complete={a.complete} />
-      <div className="flex flex-col items-start md:items-end gap-3 text-sm md:max-w-xs md:text-right shrink-0">
+      <div className="flex flex-col items-start md:items-end gap-2 text-sm md:max-w-[16rem] md:text-right shrink-0">
         <StatusBadge submission={a.submission} />
         {a.complete ? (
           <p>
@@ -25,7 +25,7 @@ export default function StudentAssignmentCard({ assignment: a }) {
               You are not part of any group. Create or join one to submit this
               assignment.
             </p>
-            <Groups />
+            <Groups compact />
           </>
         ) : a.group && leader.id !== user.id ? (
           <p>Only {leader.name}, your group leader, can acknowledge.</p>

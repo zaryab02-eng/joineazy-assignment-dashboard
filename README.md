@@ -42,13 +42,15 @@ Choose an email under **Demo accounts** and enter **Class123**. Use the same bro
 
 ## Try the two workflows
 
+![Group leader managing members and custom roles](docs/team.png)
+
 1. As Sharma, choose **New course**, enter Web Design and enroll Aman, Priya and Sara. Save, then try **Edit course** to rename or change enrollment. Empty courses are allowed. Enroll at least one student before publishing.
 2. Open Web Design. Choose **New assignment** and enter a title, instructions, deadline and HTTPS OneDrive URL. Create Responsive portfolio as Individual for all three students and Accessibility audit as Group. Try editing the instructions.
-3. As Aman, open Web Design and create Pixel Club. As Priya, join it. Sara can see the ungrouped prompt.
+3. As Aman, open Web Design and create Pixel Club. As Priya, request to join. As Aman, accept Priya’s request, choose Edit role and enter Designer. Invite Sara. She can accept or decline from the course group dialog.
 4. As Aman, confirm both assignments after submitting externally. As Priya, check that the group acknowledgement shows Aman’s name and time.
 5. As Sharma, verify 1 of 3 students and 1 of 1 groups. Iyer should see no courses on a fresh profile. Use the trash icon to delete an assignment or, from My courses, delete the course and all its records after confirmation.
 
-Students on individual rosters or in groups must stay enrolled until those dependencies are removed. Group work requires a nonempty enrollment. The following screenshots show a populated example from the earlier Round 2 demo.
+Students on individual rosters or in groups must stay enrolled until those dependencies are removed. Group work requires a nonempty enrollment. The screenshots use populated sample data to illustrate both roles.
 
 ![Professor roster and progress](docs/dashboard.png)
 ![Sara choosing a group](docs/groups.png)
@@ -60,7 +62,7 @@ React 19 and Context share course data. Vite 8 builds the site. Tailwind CSS 4, 
 
 - Course completion counts finished assignments. For professors each requires at least one eligible recipient and all acknowledgements. For students it requires their own or their group's confirmation.
 - Individual roster edits preserve earlier confirmations but count current recipients only. Assignment type stays fixed after creation.
-- Each student can create or join one group per course. Membership is permanent in this demo. Joining inherits group history. Future groups count toward existing group work. Only the leader can confirm. Ungrouped students appear separately.
+- Each student can create or join one group per course. The creator manages invitations, requests, custom role labels and member removal. Members lose group credit on removal but stay enrolled. Only the creator can administer or acknowledge regardless of role labels. Joining inherits group history. Future groups count toward existing group work. Only the leader can confirm. Ungrouped students appear separately.
 - Deadlines follow the browser’s local clock. Late acknowledgements are allowed. Link validation cannot verify permissions, file uploads or timestamps from Microsoft.
 
 ## Repository layout
@@ -68,7 +70,7 @@ React 19 and Context share course data. Vite 8 builds the site. Tailwind CSS 4, 
 ```text
 README.md, PROJECT_STATUS.md
 .github/workflows/pages.yml
-docs/  empty.png, login.png, courses.png, dashboard.png, groups.png, member.png
+docs/  team.png, empty.png, login.png, courses.png, dashboard.png, groups.png, member.png
 frontend/
   package.json, package-lock.json, vite.config.js, .oxlintrc.json, index.html
   public/  favicon.svg, study.svg
@@ -82,7 +84,7 @@ frontend/
       student/ StudentAssignmentCard, Groups
     context/  AppContext.jsx, useApp.js, useNow.js
     data/     seedData.js
-    utils/    actions.js, auth.js, dates.js, selectors.js, storage.js, validation.js
+    utils/    actions.js, auth.js, dates.js, groups.js, selectors.js, storage.js, validation.js
   tests/dashboard.test.js
 ```
 
@@ -97,7 +99,7 @@ npm run build
 npm run preview
 ```
 
-The Node suite covers 13 scenarios. Preview serves the production build. Stop preview with Ctrl+C.
+The Node suite covers 15 scenarios. Preview serves the production build. Stop preview with Ctrl+C.
 
 - In the existing Vercel project set Root Directory to **frontend**, Framework Preset to **Vite**, Install Command to **npm ci**, Build Command to **npm run build** and Output Directory to **dist**. Use main and Node 22.x. Save before pushing.
 - In GitHub Pages select GitHub Actions. A push to main runs install, tests, lint and `npm run build -- --base=/joineazy-assignment-dashboard/` inside frontend and publishes frontend/dist. Check both URLs in fresh browser sessions for registration, course cards and group work.

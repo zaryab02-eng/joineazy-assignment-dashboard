@@ -48,7 +48,7 @@ export default function CourseDialog({ course, remove, onClose }) {
   }
   return (
     <Modal title={course ? "Edit course" : "New course"} onClose={onClose}>
-      <form className="grid gap-5 text-sm" onSubmit={submit}>
+      <form className="grid gap-3 text-sm" onSubmit={submit}>
         <label className="grid gap-2">
           Course name
           <input
@@ -70,7 +70,7 @@ export default function CourseDialog({ course, remove, onClose }) {
             {directory.map((s) => (
               <label
                 key={s.id}
-                className="flex items-center gap-3 p-3 hover:bg-mist cursor-pointer"
+                className="flex items-center gap-3 px-3 py-2 hover:bg-mist cursor-pointer"
               >
                 <input
                   className="accent-pine size-4 shrink-0"

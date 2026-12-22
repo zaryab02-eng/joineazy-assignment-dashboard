@@ -28,7 +28,7 @@ export default function AssignmentList({ Card, action }) {
   if (sort) visible.sort((a, b) => a[sort].localeCompare(b[sort]));
   if (!assignments.length)
     return (
-      <div className="sheet p-8 text-center space-y-4">
+      <div className="sheet p-5 text-center space-y-4">
         <p className="pb-4">
           {admin
             ? "Create your first assignment to start tracking submissions."
@@ -39,14 +39,17 @@ export default function AssignmentList({ Card, action }) {
     );
   return (
     <>
-      <div className="flex gap-2 flex-wrap mb-4 text-sm">
-        <label className="relative grow basis-full sm:basis-52">
-          <Search size={18} className="absolute left-3 top-3 text-slate-500" />
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-3 text-sm">
+        <label className="relative grow col-span-2 sm:basis-44">
+          <Search
+            size={18}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+          />
           <input
             type="search"
             className="w-full pl-10"
             aria-label="Search assignments"
-            placeholder="Search assignments"
+            placeholder="Search work"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -81,7 +84,7 @@ export default function AssignmentList({ Card, action }) {
           <Card key={a.id} assignment={a} />
         ))}
         {!visible.length && (
-          <div className="p-8 text-center" role="status">
+          <div className="p-5 text-center" role="status">
             No matching assignments.{" "}
             <button
               className="link"

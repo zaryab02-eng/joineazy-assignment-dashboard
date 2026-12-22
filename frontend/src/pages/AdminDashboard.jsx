@@ -14,10 +14,10 @@ export default function AdminDashboard() {
   return (
     <>
       <DashboardHeader title={course.name}>
-        <p className="mt-2 text-sm sm:text-base text-teal-50">
+        <p className="mt-1.5 text-sm text-teal-50">
           {assignments.length}{" "}
           {assignments.length === 1 ? "assignment" : "assignments"} · {pending}{" "}
-          {pending === 1 ? "assignment" : "assignments"} pending
+          pending
         </p>
       </DashboardHeader>
       {editing && (
@@ -35,7 +35,7 @@ export default function AdminDashboard() {
           Card={AdminAssignmentCard}
           action={
             <button
-              className="btn primary w-full sm:w-auto"
+              className="btn primary col-span-2 w-full sm:w-auto"
               onClick={() => setCreating(true)}
             >
               <Plus size={18} />

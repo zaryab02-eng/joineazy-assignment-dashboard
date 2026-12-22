@@ -22,7 +22,7 @@ export default function StudentRoster({ assignment }) {
   return (
     <section
       aria-label={"Roster for " + assignment.title}
-      className="mt-5 -mx-2 sm:mx-0 rounded-2xl bg-mist p-3 sm:p-5"
+      className="mt-3 rounded-xl bg-mist p-2 sm:p-3"
     >
       <div
         role="group"
@@ -47,11 +47,11 @@ export default function StudentRoster({ assignment }) {
           return (
             <li
               key={s.id}
-              className="flex items-center gap-2 py-3 flex-wrap text-sm"
+              className="flex items-center gap-2 py-2 flex-wrap text-sm"
             >
               <span
                 aria-hidden="true"
-                className="hidden sm:grid place-items-center rounded-full size-9 bg-white font-bold text-pine"
+                className="hidden sm:grid place-items-center rounded-full size-7 bg-white font-bold text-pine"
               >
                 {s.name[0]}
               </span>
