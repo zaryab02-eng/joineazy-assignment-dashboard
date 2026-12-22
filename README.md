@@ -1,103 +1,113 @@
 # Joineazy · Assignment & Review Dashboard
 
-A frontend internship demo for managing coursework and tracking submissions. Professors publish assignments with a Google Drive or Docs link. Students upload their work outside the app and confirm submission here. Use **Log out** in the header to return to sign-in.
+Round 2 of a frontend internship project. Professors publish coursework and track acknowledgements by student or group. Students upload outside the dashboard through OneDrive and confirm here.
 
-**[Open the live demo on Vercel](https://joineazy-assignment-dashboard-weld.vercel.app/)** · [GitHub Pages mirror](https://zaryab02-eng.github.io/joineazy-assignment-dashboard/)
+[Existing Vercel demo](https://joineazy-assignment-dashboard-weld.vercel.app/) · [GitHub Pages mirror](https://zaryab02-eng.github.io/joineazy-assignment-dashboard/) · [Engineering handover](PROJECT_STATUS.md)
 
-## Demo sign-in
+The screenshots show local Round 2 builds. The hosted version depends on the latest deployment.
 
-![Demo sign-in page](docs/login.png)
+![Fresh professor dashboard](docs/empty.png)
 
-Choose an issued email and enter **Class123**. Try **sharma.teacher@demo.test** for Prof. Sharma or **aman.student@demo.test** for Aman. All seven demo accounts use this public password.
+![Professor course overview](docs/courses.png)
 
-The email includes the role for clarity. The app looks up the full address in the demo directory before opening the assigned dashboard. Refresh keeps the current tab signed in. Logging out clears the session while preserving coursework.
+## Run on Ubuntu
 
-
-Built with React 19, Vite 8, Tailwind CSS 4, Lucide icons and locally bundled DM Sans. No server API, credentials or environment variables are required.
-
-![Professor dashboard showing the two students still pending on Responsive portfolio](docs/dashboard.png)
-
-## Find students who need a follow-up
-
-Open **Students** on any assignment. **All** shows the assigned roster, **Submitted** shows students who confirmed their work, and **Pending** shows who still needs to confirm. Each button displays its count. A confirmation includes local date and time, with **View work** when the student supplied a link. The time records the student's confirmation in this app. Drive upload times are unavailable.
-
-On a fresh demo, open **Responsive portfolio → Students → Pending** as Prof. Sharma. Aman and Sara are listed. Log out and sign in as Aman, confirm that assignment, then return to Prof. Sharma. The bar moves from 60% to 80%, and only Sara remains under Pending.
-
-## Run locally
-
-Use Node.js 22.12 or newer and npm. From the folder containing this README and package.json, run
+Install Node.js 22.12 or newer with npm. From the repository root run
 
 ```sh
+cd frontend
 npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. Use the same browser tab throughout the demo so every account reads the same saved data.
+Open the local URL printed by Vite. Use localhost or HTTPS for browser UUID support. No API keys or environment variables are needed.
 
-| Command | Purpose |
+## Demo accounts
+
+Choose an email under **Demo accounts** and enter **Class123**. Use the same browser profile and site throughout. Fresh profiles start with no courses. The roles below illustrate a possible setup.
+
+| Email | Role in the demo |
 | --- | --- |
-| `npm test` | Run six Node tests for login, role visibility, permissions, submission rules, roster edits and validation |
-| `npm run lint` | Check JavaScript and JSX with Oxlint |
-| `npm run build` | Generate the static site in `dist/` |
-| `npm run preview` | Serve the latest build locally |
+| sharma.teacher@demo.test | Professor for Web Design and JavaScript |
+| iyer.teacher@demo.test | Professor for Database Systems |
+| aman.student@demo.test | Pixel Club leader in Web Design |
+| priya.student@demo.test | Pixel Club member |
+| sara.student@demo.test | Ungrouped student |
+| rahul.student@demo.test | Studio Blue leader |
+| vikram.student@demo.test | Studio Blue member |
 
-For Vercel or Netlify, select the directory containing package.json as the project root. Use the Vite preset, `npm run build` and output directory `dist`.
+![Sign-in and account picker](docs/login.png)
 
-## Try both roles
+**Register a new account** accepts a name, role, unique email and password of eight or more characters. Use invented details and a throwaway password. Registration creates only an account. Professors manage enrollment through **Edit course**. Previously saved courses remain available until their owner deletes them.
 
-1. Start as **Prof. Sharma**. Expand **Students** under Responsive portfolio. Three of five students have submitted on a fresh start.
-2. Create an assignment with a title, description, due date and HTTPS Google Drive or Docs link. Select Aman and Priya. Edit the description and save.
-3. Log out and sign in as **Prof. Iyer**, then **Rahul**. Neither should see the new assignment.
-4. Log out and sign in as **Aman**. Upload a sample file outside the app, then choose **Yes, I have submitted**. Cancel once to check the status stays unchanged. Open the prompt again, optionally paste a Google Drive or Docs link the professor can view, and select **Confirm submission**.
-5. Refresh and return to Prof. Sharma. The new assignment shows **1 of 2 submitted**. Expand its roster to check both names. Delete the demo assignment when finished.
+## Try the two workflows
 
-Seed links open the signed-in visitor’s My Drive. A professor’s folder link does not grant upload access by itself. If you can’t upload there, upload to your own Drive, give the professor Viewer access to the file, and paste its link in **Link to your work**. The app checks the link format, not whether a file was uploaded or the professor can access it.
+1. As Sharma, choose **New course**, enter Web Design and enroll Aman, Priya and Sara. Save, then try **Edit course** to rename or change enrollment. Empty courses are allowed. Enroll at least one student before publishing.
+2. Open Web Design. Choose **New assignment** and enter a title, instructions, deadline and HTTPS OneDrive URL. Create Responsive portfolio as Individual for all three students and Accessibility audit as Group. Try editing the instructions.
+3. As Aman, open Web Design and create Pixel Club. As Priya, join it. Sara can see the ungrouped prompt.
+4. As Aman, confirm both assignments after submitting externally. As Priya, check that the group acknowledgement shows Aman’s name and time.
+5. As Sharma, verify 1 of 3 students and 1 of 1 groups. Iyer should see no courses on a fresh profile. Use the trash icon to delete an assignment or, from My courses, delete the course and all its records after confirmation.
 
-## Folder structure
+Students on individual rosters or in groups must stay enrolled until those dependencies are removed. Group work requires a nonempty enrollment. The following screenshots show a populated example from the earlier Round 2 demo.
+
+![Professor roster and progress](docs/dashboard.png)
+![Sara choosing a group](docs/groups.png)
+![Priya viewing the leader acknowledgement](docs/member.png)
+
+## How it works
+
+React 19 and Context share course data. Vite 8 builds the site. Tailwind CSS 4, Lucide, bundled DM Sans and the original study illustration keep both roles visually consistent. Cards stack on narrow screens. Native dialogs handle confirmation and Escape. Status text accompanies color and icons.
+
+- Course completion counts finished assignments. For professors each requires at least one eligible recipient and all acknowledgements. For students it requires their own or their group's confirmation.
+- Individual roster edits preserve earlier confirmations but count current recipients only. Assignment type stays fixed after creation.
+- Each student can create or join one group per course. Membership is permanent in this demo. Joining inherits group history. Future groups count toward existing group work. Only the leader can confirm. Ungrouped students appear separately.
+- Deadlines follow the browser’s local clock. Late acknowledgements are allowed. Link validation cannot verify permissions, file uploads or timestamps from Microsoft.
+
+## Repository layout
 
 ```text
-docs/login.png                 Demo sign-in preview
-docs/dashboard.png             Professor dashboard preview
-public/                        Dashboard icon and study illustration
-src/
-  main.jsx                     React entry point and bundled font
-  App.jsx                      Provider, login gate and dashboard selection
-  index.css                    Tailwind theme and shared styles
-  pages/                       Login, AdminDashboard and StudentDashboard
-  components/
-    layout/                    DashboardHeader
-    common/                    AssignmentList, AssignmentDetails, Modal,
-                               ProgressBar and StatusBadge
-    admin/                     AssignmentForm, AdminAssignmentCard and StudentRoster
-    student/                   StudentAssignmentCard
-  context/                     AppProvider in AppContext.jsx and useApp hook
-  data/seedData.js             Two professors, five students and six examples
-  utils/                       Demo auth, actions, selectors, dates, validation and storage
-tests/dashboard.test.js        Business rules tested with node:test
-index.html                     HTML shell and initial loading message
-vite.config.js                 React and Tailwind plugins
+README.md, PROJECT_STATUS.md
+.github/workflows/pages.yml
+docs/  empty.png, login.png, courses.png, dashboard.png, groups.png, member.png
+frontend/
+  package.json, package-lock.json, vite.config.js, .oxlintrc.json, index.html
+  public/  favicon.svg, study.svg
+  src/
+    main.jsx, App.jsx, index.css
+    pages/  Login, Courses, AdminDashboard, StudentDashboard
+    components/
+      layout/  DashboardHeader
+      common/  AssignmentDetails, AssignmentList, Modal, ProgressBar, StatusBadge
+      admin/   AdminAssignmentCard, AssignmentForm, CourseDialog, StudentRoster
+      student/ StudentAssignmentCard, Groups
+    context/  AppContext.jsx, useApp.js, useNow.js
+    data/     seedData.js
+    utils/    actions.js, auth.js, dates.js, selectors.js, storage.js, validation.js
+  tests/dashboard.test.js
 ```
 
-## Architecture and design decisions
+## Check and deploy
 
-- **Account scope.** AppProvider owns the full list. It filters by creator ID or student membership before passing assignments to the UI. App keys the dashboard by account ID so switching accounts clears open dialogs, draft inputs and filters.
-- **Shared list.** Both pages use AssignmentList for search, status filters and sorting. Each supplies its own card component. The desktop layout aligns progress and actions across rows. Small screens stack the same information. Native dialogs support keyboard navigation and Escape.
-- **One source of truth.** Each assignment stores its creator, recipient IDs and a submissions object keyed by student ID. The pure update function checks ownership and prevents duplicate confirmations. Counts derive from the current roster. Removing a student hides their work and excludes it from totals. Reassigning them restores their confirmation. Deleting an assignment removes its records.
-- **Visual hierarchy.** The illustrated header summarizes the active account. Each assignment pairs a deadline label with an icon. Pending work due today or within two days gets a Due soon label. Each roster has its own filter, independent of the assignment search and status controls.
-- **Dates and progress.** Deadlines use local calendar dates. Pending work becomes overdue the day after its deadline. Late confirmation is allowed. Filters affect visible rows while overall progress covers every assigned item.
-- **Persistence.** The browser stores `joineazy.assignments` in localStorage and the active ID in sessionStorage under `joineazy.session`. Initial examples use dates relative to first launch. Missing data gets seeded. A saved empty list stays empty. Invalid records trigger a warning and temporary examples, leaving the original value intact.
+From frontend run
 
-## Demo limits and reset
+```sh
+npm test
+npm run lint
+npm run build
+npm run preview
+```
 
-The login is a simulation. Credentials are public in the frontend. A real deployment needs institution-issued accounts, server-side authentication and permission checks. Anyone with browser access can change accounts or inspect localStorage. Use sample data only. Separate devices, browser profiles and origins have independent data. Concurrent tabs can overwrite changes.
+The Node suite covers 13 scenarios. Preview serves the production build. Stop preview with Ctrl+C.
 
-For a fresh demo, use a new private window. To intentionally reset an existing demo, back up any work you need, then log out and remove **only** `joineazy.assignments` in browser developer tools under Local Storage and reload. This deletes local assignments and confirmations.
+- In the existing Vercel project set Root Directory to **frontend**, Framework Preset to **Vite**, Install Command to **npm ci**, Build Command to **npm run build** and Output Directory to **dist**. Use main and Node 22.x. Save before pushing.
+- In GitHub Pages select GitHub Actions. A push to main runs install, tests, lint and `npm run build -- --base=/joineazy-assignment-dashboard/` inside frontend and publishes frontend/dist. Check both URLs in fresh browser sessions for registration, course cards and group work.
 
+## Local data and limitations
 
-## Live demo and automatic deployment
+This is a browser simulation. Registered passwords are stored in plain text and the JWT-style session is unsigned. Anyone with browser access can inspect or change data. Production use would require server authentication, access checks and shared storage. Separate sites and profiles do not synchronize. Concurrent tabs can overwrite changes.
 
-The internship demo is hosted on [Vercel](https://joineazy-assignment-dashboard-weld.vercel.app/). GitHub Actions tests and builds the app from `main` and publishes the [GitHub Pages mirror](https://zaryab02-eng.github.io/joineazy-assignment-dashboard/). The two URLs store demo assignments separately because browser storage is tied to the site address.
+First launch imports readable Round 1 assignments into separate courses, preserving confirmations and replacing old links with OneDrive home. The original localStorage key remains intact. To inspect fresh examples without disturbing your data, use a new private session.
 
-[Original source commit and development history](https://github.com/zaryab02-eng/Projects/commit/84dda49eb0289c4a32d1e0f570b5ff40f18b59e5).
+[Original development history](https://github.com/zaryab02-eng/Projects/commit/84dda49eb0289c4a32d1e0f570b5ff40f18b59e5)
 
-AI tools were used to generate and iterate on the code for this assignment.
+AI tools assisted with implementation, test creation, browser verification and documentation.
